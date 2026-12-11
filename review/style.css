@@ -1,0 +1,123 @@
+:root {
+  --ink: #132f32;
+  --muted: #506366;
+  --line: #d6ddd8;
+  --paper: #fffefa;
+  --teal: #04645c;
+  --mint: #d7eeea;
+  --rust: #963606;
+  --peach: #ffebdc;
+}
+* {box-sizing: border-box}
+[hidden] {display: none !important}
+body {
+  margin: 0;
+  background: #f3f3ed;
+  color: var(--ink);
+  font: 16px/1.5 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.width {width: min(1100px, 91%); margin: auto}
+header {background: var(--ink); color: white}
+.bar, .brand, .intro, .source, .rule, .buttons, .toolbar, footer {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.bar {padding-block: 16px}
+.brand {font: italic 29px/1 Georgia, serif; letter-spacing: -.04em}
+.brand svg {color: #92e5c8}
+.mode {color: #c7e3d9; font-size: .86rem}
+.intro {margin: 36px 0 26px; flex-wrap: wrap}
+h1, h2, h3, p, dl, dd {margin: 0}
+h1 {font: 500 clamp(2.5rem, 5vw, 3.4rem)/1.05 Georgia, serif; letter-spacing: -.045em}
+.intro p {margin-top: 10px; color: var(--muted)}
+.buttons {gap: 8px}
+button, select {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  min-height: 43px; padding: 9px 15px; cursor: pointer;
+  background: var(--paper); border: 1px solid #9eb1aa; border-radius: 7px;
+  color: var(--ink); font: 620 .9rem/1.45 system-ui, sans-serif;
+}
+button:hover, select:hover {background: #e7f0eb; border-color: var(--teal)}
+button.primary {color: white; background: var(--teal); border-color: var(--teal)}
+button.primary:hover {background: #064e49}
+:focus-visible {outline: 3px solid #bc6300; outline-offset: 2px}
+:disabled {cursor: default; opacity: .6}
+#review {background: var(--paper); border: 1px solid #cbd4ce; border-radius: 12px}
+.source, .toolbar {flex-wrap: wrap; color: var(--muted); font-size: .86rem}
+.source {padding: 15px 25px; border-bottom: 1px solid var(--line)}
+#source {color: var(--ink); font-weight: 650; overflow-wrap: anywhere}
+.metrics {display: grid; grid-template-columns: 1.3fr 1fr 1fr 1.6fr; padding: 24px 0}
+.metrics div {padding-inline: 25px}
+.metrics div + div {border-left: 1px solid var(--line)}
+.metrics span, h3 {
+  display: block; font: 650 .73rem/1.5 system-ui, sans-serif;
+  color: var(--muted); text-transform: uppercase; letter-spacing: .09em;
+}
+.metrics strong {display: block; margin-top: 6px; font-size: clamp(1.25rem, 2.4vw, 1.7rem); letter-spacing: -.04em; overflow-wrap: anywhere}
+#status {color: var(--teal)}
+#status.warn {color: var(--rust)}
+.toolbar {
+  background: #f7f8f4; padding: 13px 25px; border-block: 1px solid var(--line);
+}
+label {color: var(--ink); font-weight: 620}
+#hint {flex: 1; min-width: 15ch}
+.save {background: transparent; border-color: transparent; color: var(--teal)}
+.save:hover {text-decoration: underline}
+.ledger {display: grid; grid-template-columns: minmax(230px, 30%) 1fr}
+.queue {border-right: 1px solid var(--line); padding: 23px 15px}
+.rule {padding: 0 10px 14px}
+h2 {font-size: 1.07rem; letter-spacing: -.025em}
+#count {color: var(--muted); font-size: .8rem}
+nav {max-height: 395px; overflow: auto; padding: 5px}
+nav button {width: 100%; padding: 12px; text-align: left; flex-direction: column; gap: 3px; align-items: stretch; border: 1px solid transparent}
+nav button[aria-current] {background: #eef5f2; border-color: #8fb1a7}
+nav button + button {margin-top: 5px}
+nav small {font-weight: 480; color: var(--muted)}
+nav .tag {align-self: start; color: var(--teal); font-size: .77rem; font-weight: 650}
+nav .tag.warn {color: var(--rust)}
+article {padding: 26px; min-width: 0}
+article p {color: var(--muted); font-size: .9rem}
+.record {padding-bottom: 18px; border-bottom: 1px solid var(--line)}
+code {font: .83rem/1.5 ui-monospace, monospace}
+.details {display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 18px}
+.details div {min-width: 0}
+dl {margin: 12px 0}
+dl + dl {border-top: 1px dashed #adbbb3; padding-top: 13px}
+dt {color: var(--muted); font-size: .82rem; margin-top: 7px}
+dd {font-size: .93rem; font-weight: 580}
+dd:first-child {font-weight: 700}
+dd.total {font-size: 1.25rem; letter-spacing: -.04em}
+dd.warn {color: var(--rust); text-decoration: underline dotted; text-underline-offset: 4px}
+.notice, #error {margin-top: 10px; padding: 14px 17px; font-size: .9rem; border-radius: 6px; background: var(--mint); color: #07534c}
+.notice.warn, #error {background: var(--peach); color: #76330c}
+.notice p {color: inherit; margin-top: 3px}
+.notice p + strong {display: block; margin-top: 12px}
+footer {color: var(--muted); font-size: .8rem; margin: 16px 0 35px; flex-wrap: wrap}
+article, nav button, footer, #error {overflow-wrap: anywhere}
+@media (max-width: 760px) {
+  .intro {margin: 24px 0 18px}
+  .buttons {margin-top: 6px}
+  .metrics {grid-template-columns: 1fr 1fr; row-gap: 18px; padding-block: 17px}
+  .metrics div, .source, .toolbar {padding-inline: 16px}
+  .metrics div:nth-child(3) {border-left: none}
+  .ledger {grid-template-columns: minmax(0, 1fr)}
+  .queue {padding: 15px 10px 5px; border: none}
+  nav {max-height: 180px}
+  .rule {padding: 0 6px 5px}
+  nav button {display: grid; grid-template-columns: 1fr auto; justify-content: stretch; gap: 4px}
+  nav small {grid-column: 1}
+  nav .tag {grid-column: 2; grid-row: 1}
+  article {padding: 16px}
+  .source {gap: 3px}
+  .details {gap: 12px}
+  .toolbar {gap: 8px}
+  select {padding-inline: 8px; max-width: 100%}
+  .save {padding-inline: 4px}
+  #hint {min-width: 10ch}
+  footer {gap: 5px}
+}
+@media (max-width: 390px) {
+  .details {grid-template-columns: minmax(0, 1fr)}
+  .metrics strong {font-size: 1.1rem}
+  .buttons button {padding-inline: 12px}
+}

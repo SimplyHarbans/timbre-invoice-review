@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>Timbre · Invoice review</title>
+  <style>/* STYLE */</style>
+</head>
+<body>
+  <header>
+    <div class="width bar">
+      <div class="brand">
+        <svg width="40" height="32" viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+          <path d="M2 13V19M8 9V23M14 4V28M20 11V21M26 6V26M32 10V22M38 14V18"/>
+        </svg>
+        Timbre
+      </div>
+      <span class="mode">Offline review</span>
+    </div>
+  </header>
+  <main class="width">
+    <div class="intro">
+      <div>
+        <h1>Invoice review</h1>
+        <p>Does each rehearsal booking have one matching invoice?</p>
+      </div>
+      <div class="buttons">
+        <button id="sample">Use example</button>
+        <input hidden id="file" type="file" accept=".json,application/json">
+        <button id="open" class="primary">
+          <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path d="M10 13V2m-5 5 5-5 5 5M2 12v5h16v-5"/>
+          </svg> Open JSON
+        </button>
+      </div>
+    </div>
+    <noscript>Enable JavaScript to compare your synthetic report locally.</noscript>
+    <p id="error" role="alert" hidden></p>
+    <section id="review" hidden aria-label="Invoice reconciliation">
+      <div class="source">
+        <span id="source"></span>
+        <span id="scope"></span>
+      </div>
+      <div id="metrics" class="metrics" role="status" aria-live="polite" aria-atomic="true">
+        <div><span>Result</span><strong id="status"></strong></div>
+        <div><span>Bookings</span><strong id="bookings"></strong></div>
+        <div><span>Invoices</span><strong id="invoices"></strong></div>
+        <div><span>Matched amount</span><strong id="amount"></strong></div>
+      </div>
+      <div class="toolbar">
+        <label for="scenario">Try a change</label>
+        <select id="scenario">
+          <option value="original">Original records</option>
+          <option value="amount">Add 1 øre</option>
+          <option value="customer">Change customer</option>
+          <option value="duplicate">Duplicate invoice</option>
+          <option value="remove">Remove invoice</option>
+        </select>
+        <span id="hint"></span>
+        <button class="save" id="save">Save review ↓</button>
+      </div>
+      <div class="ledger">
+        <div class="queue">
+          <div class="rule">
+            <h2>Bookings</h2>
+            <span id="count"></span>
+          </div>
+          <nav id="list" aria-label="Booking and invoice pairs"></nav>
+        </div>
+        <article id="detail" aria-label="Record comparison"></article>
+      </div>
+    </section>
+    <footer>
+      <span>Synthetic records only. Files stay on this device.</span>
+      <span>Agreement within a file cannot prove approval, payment or a complete shift.</span>
+    </footer>
+  </main>
+  <script type="module">/* MODULE */</script>
+</body>
+</html>
