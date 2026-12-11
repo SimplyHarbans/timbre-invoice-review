@@ -10,7 +10,7 @@ import { Subscription } from 'rxjs';
 export class OrderResultComponent implements OnInit {
   items = [];
   pageOfItems: Array<any>;
-  isCollapsed: boolean = true;
+  expandedId: string = null;
   pageSize = 5;
 
   private orderSubscription: Subscription;
@@ -25,7 +25,7 @@ export class OrderResultComponent implements OnInit {
       
     this.orderSubscription = this.orderService.ordersReceived.subscribe(
       (ordersReceived: any[]) => {
-        this.isCollapsed = true;
+        this.expandedId = null;
         this.items = ordersReceived;
         this.removeAndSetOrdersLocally(this.items);
       }
@@ -44,8 +44,10 @@ export class OrderResultComponent implements OnInit {
 
   //fetch order data from local storage for in case of refresh page
   fetchAndRemoveOrdersLocally() {
-    this.items = JSON.parse(localStorage.getItem('Orders'));
-    localStorage.removeItem('Orders'); // to clear it again.
+    try {
+      const rows = JSON.parse(localStorage.getItem('Orders'));
+      this.items = Array.isArray(rows) ? rows : [];
+    } catch { this.items = []; }
   }
 
   onChangePage(pageOfItems: Array<any>) {

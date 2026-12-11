@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { EventEmitter } from 'events';
+import { currencyAmount, calendarDays } from './invoice';
 import { Subject } from 'rxjs';
 
 @Injectable({
@@ -51,18 +51,10 @@ export class OrderService {
     return this.httpClient.get(this.baseUrl + url);
   }
 
-  processOrderData(data:any)  
-  {
-      let sum:number=0.0;
-      let currency:string= '';
-      for (let item of data.items)
-      {
-          sum += parseFloat(item.total_price.amount);
-          currency = item.total_price.currency;
-      }
-      data.items_total = sum;
-      data.base_currency = currency;
-      return data;
+  processOrderData(data: any) {
+    const amounts = data.items.map(item => item.total_price);
+    const total = currencyAmount(amounts.map(p => ({currency: p.currency, total_price: p.amount})));
+    return { ...data, items_total: total, base_currency: amounts.length ? amounts[0].currency : '' };
   }
 
   getOrderSummary(totalCharge: number, noOfOrder: number, orderSummary:any, date1, date2) {
@@ -77,19 +69,7 @@ export class OrderService {
     return orderSummary;
   }
 
-  countDays(date1, date2) {
-
-    // The number of milliseconds in one day
-    var ONE_DAY = 1000 * 60 * 60 * 24;
-
-    // Convert both dates to milliseconds
-    var date1_ms = date1.getTime();
-    var date2_ms = date2.getTime();
-
-    // Calculate the difference in milliseconds
-    var difference_ms = Math.abs(date1_ms - date2_ms);
-
-    // Convert back to days and return
-    return Math.round(difference_ms/ONE_DAY);
+  countDays(date1: Date, date2: Date) {
+    return calendarDays(date1, date2);
   }
 }

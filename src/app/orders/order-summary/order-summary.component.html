@@ -6,7 +6,7 @@
                        <td> <b>End Date :</b> {{orderSummary.endDate  | date}}</td>
                        <td> <b>No. of Days :</b> {{orderSummary.dateDiff}}</td>
                        <td> <b>No. of Orders :</b> {{orderSummary.noOfOrders}}</td>
-                       <td> <b>Total Charge :</b> {{orderSummary.totalCharge}}</td>
+                       <td> <b>Total Charge :</b> {{orderSummary.totalCharge | number: '1.2-2'}}</td>
                    </tr>
                 </tbody>
         </table>

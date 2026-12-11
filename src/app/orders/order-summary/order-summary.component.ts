@@ -15,8 +15,8 @@ export class OrderSummaryComponent implements OnInit {
   constructor(private orderService: OrderService) { }
 
   ngOnInit() {
-    this.orderSummary = this.orderService.get_order_summary;
-    if(this.orderSummary.length < 1) {
+    this.orderSummary = this.orderService.get_order_summary();
+    if(!this.orderSummary || !Object.keys(this.orderSummary).length) {
       this.fetchAndRemoveOrderSummaryLocally();
     }      
 
@@ -40,7 +40,7 @@ export class OrderSummaryComponent implements OnInit {
 
   //fetch order data from local storage for in case of refresh page
   fetchAndRemoveOrderSummaryLocally() {
-    this.orderSummary = JSON.parse(localStorage.getItem('orderSummary'));
-    localStorage.removeItem('orderSummary'); // to clear it again.
+    try { this.orderSummary = JSON.parse(localStorage.getItem('orderSummary')); }
+    catch { this.orderSummary = null; }
   }
 }

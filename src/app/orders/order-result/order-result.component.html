@@ -3,7 +3,7 @@
   <table class="table table-striped">
     <thead>
         <tr>
-          <th>Reipient Name</th>
+          <th>Recipient Name</th>
           <th>Email Address</th>
           <th>Order Date</th>
           <th>Delivery Details</th>
@@ -16,16 +16,17 @@
           <td>{{ order.recipient.email }}</td>
           <td>{{ order.created_at | date }}</td>
           <td>{{ order.delivery.courier }}-{{ order.delivery.method }}</td>
-          <td> {{order.base_currency}} {{ order.items_total }}
-              <a style="float: right;" type="button" class="btn btn-outline-primary" 
-                  (click)="isCollapsed = !isCollapsed">
-                show
-              </a>
+          <td> {{order.base_currency}} {{ order.items_total | number:'1.2-2' }}
+              <button type="button" class="btn btn-outline-primary btn-sm ml-2"
+                 [attr.aria-expanded]="expandedId === order.id"
+                 (click)="expandedId = expandedId === order.id ? null : order.id">
+                {{expandedId === order.id ? 'Hide items' : 'Show items'}}
+              </button>
           </td>
       </tr>
       <tr *ngFor="let item of order.items; let i = index" 
             style="background-color: rgb(255, 255, 255)"
-            [ngbCollapse]="isCollapsed">
+            [ngbCollapse]="expandedId !== order.id">
           <td>{{ i }}</td>
           <td>{{ item.id }}</td>
           <td>{{ item.name }}</td>

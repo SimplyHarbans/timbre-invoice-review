@@ -1,43 +1,23 @@
-<div class="row">
-    <div class="col-md-12">
-      <form>
-            <div>
-                <select [(ngModel)]="custSelect"
-                        name="customerName"
-                    class="form-control">
-                    <option [value]="defaultCustomer.id" selected="selected">{{defaultCustomer.id}}
-                    </option>
-                    <option *ngFor="let customer of customers.slice(1); index as i"
-                            [value]="customer.id">{{customer.name}}
-                    </option>
-                </select>
-            </div>
-            <hr>
-            <div>
-                    <input type="text"
-                        id="startDate" name="startDate"
-                        [(ngModel)]="startDate"
-                        placeholder="Start Date"
-                        class="form-control"
-                        bsDatepicker
-                        [bsConfig]="{ isAnimated: true }">
-            </div>
-            <hr>
-            <div>
-                       <input type="text"
-                        id="endDate" name="endDate"
-                        [(ngModel)]="endDate"
-                        placeholder="End Date"
-                        class="form-control"
-                        bsDatepicker
-                        [bsConfig]="{ isAnimated: true }">
-            </div>
-            <hr>
-            <div>
-                <button class="btn btn-success" type="submit" (click)="onSearch()">Search</button>
-                <button class="btn btn-success" type="submit" (click)="onReset()">Reset</button>
-            </div>
-      </form>
+<form (ngSubmit)="onSearch()" class="card card-body my-4">
+  <h2 class="h4 mb-3">Invoice enquiry</h2>
+  <div class="form-row">
+    <div class="form-group col-md-6">
+      <label for="customer">Customer</label>
+      <select id="customer" class="form-control" name="customer" [(ngModel)]="custSelect">
+        <option value="">All orders</option>
+        <option *ngFor="let customer of customers" [value]="customer.id">{{customer.name}}</option>
+      </select>
+    </div>
+    <div class="form-group col-md-3">
+      <label for="startDate">From</label>
+      <input id="startDate" name="start" class="form-control" bsDatepicker [(ngModel)]="startDate" placeholder="First day">
+    </div>
+    <div class="form-group col-md-3">
+      <label for="endDate">Through</label>
+      <input id="endDate" name="end" class="form-control" bsDatepicker [(ngModel)]="endDate" placeholder="Last day">
     </div>
   </div>
-  
+  <p class="alert alert-warning" role="alert" *ngIf="error">{{error}}</p>
+  <div><button type="submit" class="btn btn-primary mr-2">{{loading ? 'Searching…' : 'Search orders'}}</button>
+    <button type="button" class="btn btn-outline-secondary" (click)="onReset()">Reset</button></div>
+</form>

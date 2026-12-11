@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {stripTypeScriptTypes} from 'node:module';
+
+const source = readFileSync(new URL('./src/app/shared/invoice.ts', import.meta.url), 'utf8');
+const {currencyAmount, calendarDays, selectOrders} = await import('data:text/javascript,' + encodeURIComponent(stripTypeScriptTypes(source)));
+const charge = total_price => ({currency: 'EUR', total_price});
+assert.equal(currencyAmount([charge('3.97'), charge('8.42')]), 12.39);
+assert.equal(currencyAmount([charge('0.10'), charge('0.20')]), 0.30);
+assert.equal(currencyAmount([]), 0);
+assert.throws(() => currencyAmount([charge('8.333')]));
+assert.throws(() => currencyAmount([charge('NaN')]));
+assert.throws(() => currencyAmount([charge(1), {currency:'NOK',total_price:1}]));
+const start = new Date(2026, 2, 28);
+const end = new Date(2026, 2, 30);
+assert.equal(calendarDays(start, end), 3);
+assert.equal(calendarDays(start, start), 1);
+assert.throws(() => calendarDays(end, start));
+const a = {id:'a', created_at:new Date(2026, 2, 30, 23, 59).toISOString()};
+const b = {id:'b', created_at:new Date(2026, 2, 31).toISOString()};
+assert.deepEqual(selectOrders([a,b], '', start, end), [a]);
+assert.deepEqual(selectOrders([a,b], 'b', start, end), []);
+assert.deepEqual(selectOrders([a,b], 'b'), [b]);
+const fixture = JSON.parse(readFileSync(new URL('./src/app/db-json/db.json', import.meta.url), 'utf8'));
+assert.equal(currencyAmount(fixture.orders.map(x => x.charge_customer)), 128.14);
+console.log('All invoice checks passed');
