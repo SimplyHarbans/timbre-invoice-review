@@ -14,7 +14,7 @@ node build-review.mjs
 
 1. Open `dist/invoice-review.html` in a modern browser. The synthetic Cedar example matches at NOK 540.00.
 2. Choose **Change customer**. The price stays the same, but the pair drops out of the matched total. Try **Add 1 øre**, **Duplicate invoice** and **Remove invoice**. Select **Original records** to undo the simulation.
-3. Use **Open JSON** with a full pilot report or the [recovered booking example](https://github.com/SimplyHarbans/timbre-acceptance/blob/master/sample-recovered.json). Choose a flagged booking to compare the records and see the next check. The desk lists exceptions first and preserves duplicate rows.
+3. Use **Open JSON** with a full pilot report or the [recovered booking example](https://github.com/SimplyHarbans/timbre-acceptance/blob/master/sample-recovered.json). Choose a flagged booking to compare the records and see the next check. The desk lists exceptions first and preserves duplicate rows in ordinary batches. Activate a row to focus its comparison. Press Escape or choose **Back to bookings** to return to the selected row.
 4. **Save review** writes a local JSON summary with booking IDs and discrepancy codes. Simulations have a separate filename and a named scenario. The original file stays untouched.
 
 Use synthetic data only. The browser accepts up to 2 MB and 2,000 combined booking and invoice rows. It uses the browser’s standard JSON number and object parsing. Supply integer minor units and unique keys. For stricter input checks use [Timbre Acceptance](https://github.com/SimplyHarbans/timbre-acceptance).
@@ -23,7 +23,7 @@ Use synthetic data only. The browser accepts up to 2 MB and 2,000 combined booki
 
 The [restarted coordinator desk](https://github.com/SimplyHarbans/timbre-studio/tree/a7f64f03f9e9138d6ba22830f7dc3e7fda74dd4f) can save one recovered confirmation. Until registration, the export contains the booking and no invoice. A proposed invoice, a register conflict and an unavailable register each need a different follow-up. Save another handoff after registration to compare the invoice with the booking.
 
-The desk labels the reported register status and rejects a contradictory unregistered claim with invoice rows. A recovered file has no complete event history. A full pilot report may include invoices awaiting registration. A match here means only that the available records agree. The [Python checker](https://github.com/SimplyHarbans/timbre-acceptance/blob/master/check_recovered.py) also checks this exercise’s expected terms independently. Two matching but incorrect prices are a useful example of why both checks matter.
+A recovered file marked registered must supply exactly one invoice. Other register states must supply none. If these statements conflict, the desk explains the contradiction and withholds the totals and download. A recovered file has no complete event history. A full pilot report may include invoices awaiting registration. A match here means only that the available records agree. The [Python checker](https://github.com/SimplyHarbans/timbre-acceptance/blob/master/check_recovered.py) also checks this exercise’s expected terms independently. Two matching but incorrect prices are a useful example of why both checks matter.
 
 ## Does every booking have one matching invoice?
 

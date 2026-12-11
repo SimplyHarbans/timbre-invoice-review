@@ -76,6 +76,12 @@ nav small {font-weight: 480; color: var(--muted)}
 nav .tag {align-self: start; color: var(--teal); font-size: .77rem; font-weight: 650}
 nav .tag.warn {color: var(--rust)}
 article {padding: 26px; min-width: 0}
+.record h2 {scroll-margin-block: 22px}
+.back {margin-top: 14px}
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
 article p {color: var(--muted); font-size: .9rem}
 .record {padding-bottom: 18px; border-bottom: 1px solid var(--line)}
 code {font: .83rem/1.5 ui-monospace, monospace}

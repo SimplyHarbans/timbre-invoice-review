@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {reconcile} from './reconcile.ts';
 import {build, browserChecker} from './build-review.mjs';
-import {exercise, money, project, scopeOf} from './review/model.mjs';
+import {exercise, money, prepare, project, scopeOf} from './review/model.mjs';
 import sample from './booking-sample.json' with {type: 'json'};
 
 const recovered = {...sample, scope: 'recovered_confirmation', invoice_status: 'registered', events: []};
@@ -65,4 +65,96 @@ test('the build is deterministic and self-contained', () => {
   assert.match(html, /export function reconcile/);
   assert.doesNotMatch(html, /<script[^>]+src=|<link\b|\/\* (MODULE|STYLE) \*\//);
   assert.equal(html.match(/<script/g).length, 1);
+});
+
+test('contradictory recovery data cannot publish even a partial matched amount', () => {
+  const [bill] = recovered.invoices;
+  const other = {...bill, invoice_id: 'INV-other', booking_id: 'B-other'};
+  const unexpected = () => assert.fail('Contradictory source reached the totals');
+  for (const invoices of [[], [bill, bill], [bill, other]]) {
+    assert.throws(() => prepare({...recovered, invoices}, 'original', unexpected),
+      /Contradictory recovery file.*registered invoice/);
+  }
+  for (const invoice_status of ['proposed', 'conflict', 'unavailable']) {
+    assert.throws(() => prepare({...recovered, invoice_status}, 'original', unexpected),
+      /Contradictory recovery file/);
+  }
+  const mismatch = prepare({...recovered, invoices: [other]}, 'original', reconcile);
+  assert.match(mismatch.scope, /disagrees/);
+  assert.equal(mismatch.view.summary.matched_minor, 0);
+});
+
+test('a missing or repeated invoice in a simulation remains reviewable', () => {
+  for (const action of ['remove', 'duplicate']) {
+    const result = prepare(recovered, action, reconcile);
+    assert.match(result.scope, /Simulation/);
+    assert.equal(result.view.summary.matched_minor, 0);
+    assert.equal(result.view.summary.status, 'review');
+  }
+  assert.equal(prepare(recovered, 'original', reconcile).view.summary.matched_minor, 54000);
+});
+
+test('selecting a specific booking focuses and announces its details, with return navigation', async () => {
+  // Execute the shipped module against only the DOM operations used by the desk.
+  // A real browser still owns viewport layout and actual speech delivery.
+  let focused, scrolled;
+  class Node {
+    constructor(tag) {
+      this.tag = tag;
+      this.children = [];
+      this.attributes = new Map();
+    }
+    get firstElementChild() { return this.children[0]; }
+    append(...nodes) { this.children.push(...nodes); }
+    replaceChildren(...nodes) { this.children = nodes; }
+    setAttribute(key, value) { this.attributes.set(key, value); }
+    removeAttribute(key) { this.attributes.delete(key); }
+    querySelector(selector) {
+      assert.equal(selector, '[aria-current]');
+      return this.children.find(node => node.attributes.has('aria-current'));
+    }
+    focus() { focused = this; }
+    scrollIntoView() { scrolled = this; }
+    click() { this.onclick(); }
+  }
+  const html = build();
+  assert.match(html, /id="selection"[^>]*role="status"[^>]*aria-live="polite"/);
+  const nodes = Object.fromEntries([...html.matchAll(/<(\w+) [^>]*?id="([^"]+)"/g)]
+    .map(([, tag, id]) => [id, new Node(tag)]));
+  const source = html.split('<script type="module">')[1].split('</script>')[0];
+  const document = {getElementById: id => nodes[id], createElement: tag => new Node(tag)};
+  const run = 'export function start(document) {\n' + source.replaceAll('export function ', 'function ') + '\n}';
+  const desk = await import('data:text/javascript,' + encodeURIComponent(run));
+  desk.start(document);
+  const data = {...sample, bookings: [], invoices: []};
+  for (let i = 1; i <= 12; i++) {
+    const booking_id = 'B-' + String(i).padStart(2, '0');
+    data.bookings.push({...sample.bookings[0], booking_id, request_id: 'R-' + i});
+    data.invoices.push({...sample.invoices[0], booking_id, invoice_id: 'I-' + i});
+  }
+  const open = batch => nodes.file.onchange({target: {files: [
+    {name: 'example.json', size: 5000, text: async () => JSON.stringify(batch)}
+  ]}});
+  await open(data);
+  assert.equal(focused, undefined);
+  const second = nodes.list.children[1];
+  assert.equal(second.attributes.get('aria-controls'), 'detail');
+  second.click();
+  assert.equal(focused.tag, 'h2');
+  assert.equal(scrolled, focused);
+  assert.equal(nodes.list.querySelector('[aria-current]'), second);
+  assert.match(nodes.selection.textContent, /B-02.*matching invoice.*540.00/);
+  nodes.detail.onkeydown({key: 'Escape'});
+  assert.equal(focused, second);
+  second.click();
+  nodes.detail.children.at(-1).click();
+  assert.equal(focused, second);
+  await open({...recovered, invoices: []});
+  assert.match(nodes.error.textContent, /Contradictory recovery file/);
+  assert.equal(nodes.review.hidden, true);
+  assert.equal(nodes.amount.textContent, '');
+  assert.equal(nodes.save.disabled, true);
+  await open(recovered);
+  assert.equal(nodes.amount.textContent, 'NOK 540.00');
+  assert.equal(nodes.save.disabled, false);
 });

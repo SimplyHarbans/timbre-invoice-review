@@ -55,8 +55,29 @@ export function scopeOf(batch) {
   if (!['proposed', 'registered', 'conflict', 'unavailable'].includes(status)) {
     throw Error('Unknown invoice status. Obtain a fresh handoff.');
   }
-  if (status !== 'registered' && batch.invoices.length) {
-    throw Error('Invoice rows contradict the register status. Check with the desk.');
+  const count = batch.invoices.length;
+  if (status === 'registered' && count !== 1) {
+    const evidence = count === 0 ? 'no invoice row' : count + ' invoice rows';
+    throw Error('Contradictory recovery file. The desk reports one registered invoice but supplies ' +
+      evidence + '. Obtain a fresh handoff before any retry.');
+  }
+  if (status !== 'registered' && count) {
+    throw Error('Contradictory recovery file. The desk reports “' + status +
+      '” but supplies invoice data. Check the register with the coordinator.');
   }
   return 'Recovered booking · Register reports ' + status;
+}
+
+// A partial match plus an unrelated invoice cannot count as a recovered pair.
+// Validate the real handoff before altering a copy for the training exercises.
+export function prepare(source, scenario, checker) {
+  const label = scopeOf(source);
+  const report = exercise(source, scenario);
+  const view = project(report, checker);
+  let scope = label;
+  if (scenario !== 'original') scope = 'Simulation · First invoice only';
+  else if (source.invoice_status === 'registered' && view.summary.status !== 'matched') {
+    scope = 'Recovered booking · Registered invoice disagrees with the booking';
+  }
+  return {report, view, scope};
 }

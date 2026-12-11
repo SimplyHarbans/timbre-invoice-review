@@ -50,7 +50,7 @@ function column(title, rows, isBooking, issues) {
   return group;
 }
 
-function show(row, current) {
+function show(row, current, selected = false) {
   el('list').querySelector('[aria-current]')?.removeAttribute('aria-current');
   current.setAttribute('aria-current', 'true');
   const pair = make('div', '', 'details');
@@ -68,21 +68,40 @@ function show(row, current) {
   }
   const heading = make('div', '', 'record');
   const first = row.bookings[0];
-  heading.append(make('h2', first ? first.room + ' · ' + first.slot : 'Booking missing'),
-    make('code', row.id));
-  el('detail').replaceChildren(heading, pair, notice);
+  const title = make('h2', first ? first.room + ' · ' + first.slot : 'Booking missing');
+  const back = make('button', 'Back to bookings', 'back');
+  back.onclick = () => current.focus();
+  title.tabIndex = -1;
+  heading.append(title, make('code', row.id));
+  el('detail').replaceChildren(heading, pair, notice, back);
+  // Never steal focus when the file loads or the simulation changes.
+  if (selected) {
+    title.focus({preventScroll: true});
+    title.scrollIntoView({block: 'start'});
+    const result = row.issues.length ? 'Needs review. ' + notice.firstElementChild.textContent :
+      'One matching invoice. ' + money(first.amount_minor, first.currency);
+    el('selection').textContent = 'Booking ' + row.id + '. ' + result;
+  }
 }
+
+el('detail').onkeydown = event => {
+  if (event.key === 'Escape') {
+    el('list').querySelector('[aria-current]')?.focus();
+  }
+};
 
 function render() {
   const scenario = el('scenario').value;
-  const scope = scopeOf(source);
-  report = exercise(source, scenario);
-  view = project(report, reconcile);
+  const prepared = prepare(source, scenario, reconcile);
+  report = prepared.report;
+  view = prepared.view;
   const {summary, rows} = view;
+  el('selection').textContent = '';
   el('error').hidden = true;
   el('review').hidden = false;
+  el('save').disabled = false;
   el('source').textContent = filename;
-  el('scope').textContent = scenario === 'original' ? scope : 'Simulation · First invoice only';
+  el('scope').textContent = prepared.scope;
   el('hint').textContent = source.invoices.length
     ? 'Works on a copy of the first invoice.' : 'No invoice available to change.';
   el('scenario').disabled = !source.invoices.length;
@@ -103,16 +122,24 @@ function render() {
     button.append(make('span', booking ? booking.room + ' · ' + booking.slot : 'Unlinked invoice'),
       make('small', row.id), make('span', row.issues.length ? 'Review' : 'Matched',
         row.issues.length ? 'tag warn' : 'tag'));
-    button.onclick = () => show(row, button);
+    button.setAttribute('aria-controls', 'detail');
+    button.onclick = () => show(row, button, true);
     list.append(button);
   }
   if (rows.length) show(rows[0], list.firstElementChild);
 }
 
 function failed(message) {
+  el('selection').textContent = '';
   el('error').textContent = message;
   el('error').hidden = false;
   el('review').hidden = true;
+  el('save').disabled = true;
+  for (const id of ['source', 'scope', 'status', 'bookings', 'invoices', 'amount', 'count']) {
+    el(id).textContent = '';
+  }
+  el('list').replaceChildren();
+  el('detail').replaceChildren();
   source = report = view = null;
 }
 
@@ -161,6 +188,7 @@ el('file').onchange = async event => {
 };
 
 el('save').onclick = () => {
+  if (!view || el('review').hidden) return;
   const audit = {
     schema: 'timbre.invoice-review.v1',
     source: source === sample ? 'example' : 'local_file',
