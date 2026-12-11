@@ -1,0 +1,13 @@
+{
+  "schema": "timbre.pilot.v1",
+  "bookings": [
+    {"booking_id":"B-101","request_id":"R-101","customer_id":"BAND-04","room":"Cedar","slot":"10:00","amount_minor":54000,"currency":"NOK"}
+  ],
+  "invoices": [
+    {"invoice_id":"I-101","booking_id":"B-101","customer_id":"BAND-04","amount_minor":54000,"currency":"NOK"}
+  ],
+  "events": [
+    {"type":"confirmed","request_id":"R-101"},
+    {"type":"receipt_recovered","request_id":"R-101"}
+  ]
+}
