@@ -1,18 +1,20 @@
-# Timbre Invoice Review
+# Timbre invoice review · TypeScript
 
-**Harbans Singh Grewal** · Technical Lead & Solutions Architect · [End-to-end Software Delivery Intelligence](https://simplyharbans.github.io/ai-engineering/#lifecycle) · [CV](https://simplyharbans.github.io/cv/)
+<a id="challenge-the-invoice-with-a-second-source"></a>
 
-**Reconciliation · TypeScript**
+## What if the total is right and the customer is wrong?
 
-I reconcile booking identity as well as the amount. The review catches a charge assigned to the wrong customer even when the totals agree.
+I check the identity of the booking as well as its price. For a useful negative control, change the customer in the offline review while keeping the total fixed. The amount still looks right. The invoice must be investigated.
 
-[Run Studio](https://simplyharbans.github.io/workspace/#/demo) · [Spring AI traces and private launch](https://simplyharbans.github.io/studio-ai/) · [Architecture](https://simplyharbans.github.io/timbre/) · [All components](https://simplyharbans.github.io/#projects) · [Port Call](https://simplyharbans.github.io/port-call/) · [Engineering blog](https://simplyharbans.github.io/blog/)
+[Reconciliation logic](reconcile.ts) · [Comparison tests](reconcile.test.mjs) · [Offline review tests](review.test.mjs)
 
-## Challenge the invoice with a second source
+The original desk and current Studio export have different contracts. Use the pilot data here. Send full workspace cases to the independent Python checker.
 
-Run `node --test reconcile.test.mjs review.test.mjs` on Node 24. In the offline review, change the customer while keeping the total fixed. A matching price alone cannot establish the identity of a booking.
+[Open the Python pilot](https://github.com/SimplyHarbans/timbre-studio) · [Verify a current Studio export](https://github.com/SimplyHarbans/timbre-acceptance/tree/master/workspace-review)
 
-Use the [Python desk](https://github.com/SimplyHarbans/timbre-studio) for pilot data. A full guided Studio export goes to [workspace-review](https://github.com/SimplyHarbans/timbre-acceptance/tree/master/workspace-review) instead.
+## Run the tests
+
+Run `node --test reconcile.test.mjs review.test.mjs` on Node 24.
 
 ---
 
@@ -99,3 +101,7 @@ Open [the application](http://localhost:4200). Search all orders, choose a singl
 The demo loads a small fixture into the browser. Its original single-customer lookup equates the order ID with the chosen customer ID. Seven customer options exist alongside 14 order IDs. No additional ownership relationships are inferred. A production integration would need a separate customer reference, explicit currency and time-zone rules, server-side filtering and an agreed retention policy.
 
 The local rule tests cover currency precision, mixed amounts, invalid values, reversed dates, inclusive end dates, customer selection and the actual fixture total. They are independent of the Angular component build.
+
+---
+
+[Harbans Singh Grewal](https://github.com/SimplyHarbans) · [Software Delivery Intelligence](https://simplyharbans.github.io/ai-engineering/#walkthrough) · [Studio architecture](https://simplyharbans.github.io/timbre/) · [All components](https://simplyharbans.github.io/#projects) · [Engineering blog](https://simplyharbans.github.io/blog/) · [CV](https://simplyharbans.github.io/cv/)
