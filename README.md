@@ -1,5 +1,17 @@
 # Timbre Invoice Review
 
+[Run Studio](https://simplyharbans.github.io/workspace/#/demo) · [Architecture](https://simplyharbans.github.io/timbre/) · [All components](https://simplyharbans.github.io/#projects) · [Port Call](https://simplyharbans.github.io/port-call/) · [Engineering blog](https://simplyharbans.github.io/blog/)
+
+**Reconciliation · TypeScript**
+
+## Challenge the invoice with a second source
+
+Run `node --test reconcile.test.mjs review.test.mjs` on Node 24. In the offline review, change the customer while keeping the total fixed. A matching price alone cannot establish the identity of a booking.
+
+Use the [Python desk](https://github.com/SimplyHarbans/timbre-studio) for pilot data. A full guided Studio export goes to [workspace-review](https://github.com/SimplyHarbans/timbre-acceptance/tree/master/workspace-review) instead.
+
+---
+
 A band approves Cedar for NOK 540. The booking goes through and the studio loses the reply. After a restart, how can the coordinator tell whether the correct invoice was registered?
 
 [Studio desk](https://github.com/SimplyHarbans/timbre-studio) · [Independent acceptance](https://github.com/SimplyHarbans/timbre-acceptance) · [Browser exercise](https://simplyharbans.github.io/#timbre)
