@@ -1,5 +1,7 @@
 # Timbre invoice review · TypeScript
 
+[Portfolio in one minute](https://simplyharbans.github.io/#overview) · [When matching totals hide a different customer](https://simplyharbans.github.io/blog/counts-match/)
+
 <a id="challenge-the-invoice-with-a-second-source"></a>
 
 ## What if the total is right and the customer is wrong?
