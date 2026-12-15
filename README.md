@@ -22,7 +22,9 @@ Run `node --test reconcile.test.mjs review.test.mjs` on Node 24.
 
 A band approves Cedar for NOK 540. The booking goes through and the studio loses the reply. After a restart, how can the coordinator tell whether the correct invoice was registered?
 
-[Studio desk](https://github.com/SimplyHarbans/timbre-studio) · [Independent acceptance](https://github.com/SimplyHarbans/timbre-acceptance) · [Browser exercise](https://simplyharbans.github.io/#timbre)
+[Studio desk](https://github.com/SimplyHarbans/timbre-studio) · [Independent acceptance](https://github.com/SimplyHarbans/timbre-acceptance) · [Recorded pilot](https://simplyharbans.github.io/engineering/#timbre)
+
+To try a one-øre error without installing anything, open the recorded pilot, expand **Explore the earlier desk, recorded shift and policy exercises**, choose **Pilot report** and select **Increase by one øre**. Use the offline reviewer below for the customer change.
 
 ## Review a booking on your own computer
 
