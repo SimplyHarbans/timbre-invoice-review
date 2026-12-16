@@ -22,9 +22,9 @@ Run `node --test reconcile.test.mjs review.test.mjs` on Node 24.
 
 A band approves Cedar for NOK 540. The booking goes through and the studio loses the reply. After a restart, how can the coordinator tell whether the correct invoice was registered?
 
-[Studio desk](https://github.com/SimplyHarbans/timbre-studio) · [Independent acceptance](https://github.com/SimplyHarbans/timbre-acceptance) · [Recorded pilot](https://simplyharbans.github.io/engineering/#timbre)
+[Studio desk](https://github.com/SimplyHarbans/timbre-studio) · [Independent acceptance](https://github.com/SimplyHarbans/timbre-acceptance) · [Interactive price comparison](https://simplyharbans.github.io/engineering/#microfrontends)
 
-To try a one-øre error without installing anything, open the recorded pilot, expand **Explore the earlier desk, recorded shift and policy exercises**, choose **Pilot report** and select **Increase by one øre**. Use the offline reviewer below for the customer change.
+In the [React and Angular demo](https://simplyharbans.github.io/studio-workspace/), choose **Cedar at 10:00** in React, then **Add NOK 0.01** in Angular. The booking stays at NOK 540.00. The invoice rises to NOK 540.01 and needs review. Select **Restore original** to match the amounts again. [See the recorded TypeScript and Python checks](https://simplyharbans.github.io/decision-study/?case=invoice).
 
 ## Review a booking on your own computer
 
@@ -35,7 +35,7 @@ node build-review.mjs
 ```
 
 1. Open `dist/invoice-review.html` in a modern browser. The synthetic Cedar example matches at NOK 540.00.
-2. Choose **Change customer**. The price stays the same, but the pair drops out of the matched total. Try **Add 1 øre**, **Duplicate invoice** and **Remove invoice**. Select **Original records** to undo the simulation.
+2. Choose **Change customer**. The price stays the same, but the pair drops out of the matched total. Try **Add NOK 0.01**, **Duplicate invoice** and **Remove invoice**. Select **Original records** to undo the simulation.
 3. Use **Open JSON** with a full pilot report or the [recovered booking example](https://github.com/SimplyHarbans/timbre-acceptance/blob/master/sample-recovered.json). Choose a flagged booking to compare the records and see the next check. The desk lists exceptions first and preserves duplicate rows in ordinary batches. Activate a row to focus its comparison. Press Escape or choose **Back to bookings** to return to the selected row.
 4. **Save review** writes a local JSON summary with booking IDs and discrepancy codes. Simulations have a separate filename and a named scenario. The original file stays untouched.
 
@@ -58,7 +58,7 @@ node reconcile.ts booking-sample.json
 node --test reconcile.test.mjs review.test.mjs
 ```
 
-Replace the filename with a `timbre.pilot.v1` export, or use `-` to read JSON from standard input. The example should match one booking for 54,000 øre (NOK 540.00). Change the invoice customer to `BAND-05` to reproduce a discrepancy that comparing totals alone would miss.
+Replace the filename with a `timbre.pilot.v1` export, or use `-` to read JSON from standard input. The example should match one booking for NOK 540.00 (`matched_minor: 54000`). Change the invoice customer to `BAND-05` to reproduce a discrepancy that comparing totals alone would miss.
 
 With both repositories checked out side by side and Python 3.11+ installed, run this from their parent directory to reconcile a fresh export after an interrupted booking.
 
